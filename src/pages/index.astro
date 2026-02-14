@@ -1,0 +1,58 @@
+---
+import "../styles/globals.css";
+import ParticleBackground from "../components/ParticleBackground";
+import GlitchText from "../components/GlitchText";
+import Logo from "../components/Logo";
+import Tagline from "../components/Tagline";
+import ComingSoon from "../components/ComingSoon";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="White Happy Pony — AI & Technology Solutions. Coming Soon." />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>White Happy Pony</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Orbitron:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="scanlines crt-overlay">
+    <!-- Particle Background -->
+    <ParticleBackground client:load />
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex flex-col items-center justify-center h-screen h-[100dvh] w-screen gap-5 md:gap-7 select-none px-4">
+      <!-- Logo -->
+      <Logo delay={0.3} client:load />
+
+      <!-- Company Name -->
+      <GlitchText
+        text="WHITE HAPPY PONY"
+        as="h1"
+        className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-display font-black tracking-wider text-white flicker text-center"
+        delay={0.8}
+        client:load
+      />
+
+      <!-- Tagline -->
+      <Tagline delay={1.8} client:load />
+
+      <!-- Divider -->
+      <div class="w-16 h-px bg-accent-cyan/20 line-glow"></div>
+
+      <!-- Coming Soon -->
+      <ComingSoon delay={2.8} client:load />
+    </main>
+
+    <!-- Noise Overlay -->
+    <div class="noise-layer" aria-hidden="true"></div>
+  </body>
+</html>
