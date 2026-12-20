@@ -48,9 +48,8 @@
 /* ===== CRT VIGNETTE ===== */
 .crt-overlay::before {
   content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 100dvh;
+  position: fixed;
+  inset: 0;
   background: radial-gradient(
     ellipse at center,
     transparent 50%,

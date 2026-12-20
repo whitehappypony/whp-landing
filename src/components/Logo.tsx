@@ -28,7 +28,7 @@ export default function Logo({ className, delay = 0 }: LogoProps) {
   return (
     <div ref={ref} className={cn("logo-glow", className)}>
       <img
-        src="/logo.png"
+        src="/logo.webp"
         alt="White Happy Pony"
         className="w-24 h-24 md:w-32 md:h-32 object-contain mix-blend-screen"
         draggable={false}
