@@ -4,16 +4,44 @@ import ParticleBackground from "../components/ParticleBackground";
 import GlitchText from "../components/GlitchText";
 import Logo from "../components/Logo";
 import Tagline from "../components/Tagline";
-import ComingSoon from "../components/ComingSoon";
+
+const title = "White Happy Pony: free tools for music";
+const description = "Free tools for people who make music at home. They run in your browser, with no account. First one out: Bucktooth, to clean and tune a vocal.";
+const bucktooth = "https://bucktooth.whitehappypony.com/";
+const languages = [
+  ["ru", "Русский"],
+  ["es", "Español"],
+  ["pt-BR", "Português"],
+  ["de", "Deutsch"],
+  ["fr", "Français"],
+];
+const about = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "White Happy Pony",
+  url: "https://whitehappypony.com/",
+  logo: "https://whitehappypony.com/logo.png",
+};
 ---
+
+<!doctype html>
 
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="White Happy Pony — AI & Technology Solutions. Coming Soon." />
+    <meta name="description" content={description} />
     <meta name="theme-color" content="#0a0a0a" />
-    <title>White Happy Pony</title>
+    <title>{title}</title>
+    <link rel="canonical" href="https://whitehappypony.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="White Happy Pony" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://whitehappypony.com/" />
+    <meta property="og:image" content="https://whitehappypony.com/bucktooth.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(about)} />
     <link rel="icon" type="image/png" href="/favicon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,28 +56,42 @@ import ComingSoon from "../components/ComingSoon";
     <!-- Particle Background -->
     <ParticleBackground client:load />
 
-    <!-- Main Content -->
-    <main class="relative z-10 flex flex-col items-center justify-center h-screen h-[100dvh] w-screen gap-5 md:gap-7 select-none px-4">
-      <!-- Logo -->
-      <Logo delay={0.3} client:load />
+    <main>
+      <div class="hero">
+        <Logo delay={0.1} client:load />
+        <GlitchText
+          text="WHITE HAPPY PONY"
+          as="h1"
+          className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-display font-black tracking-wider text-white flicker text-center"
+          delay={0.3}
+          client:load
+        />
+        <Tagline text="FREE TOOLS FOR MUSIC" delay={0.9} client:load />
+      </div>
 
-      <!-- Company Name -->
-      <GlitchText
-        text="WHITE HAPPY PONY"
-        as="h1"
-        className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-display font-black tracking-wider text-white flicker text-center"
-        delay={0.8}
-        client:load
-      />
-
-      <!-- Tagline -->
-      <Tagline delay={1.8} client:load />
-
-      <!-- Divider -->
-      <div class="w-16 h-px bg-accent-cyan/20 line-glow"></div>
-
-      <!-- Coming Soon -->
-      <ComingSoon delay={2.8} client:load />
+      <!-- The projects, the newest first. -->
+      <div class="projects">
+        <article class="project">
+          <a class="project-picture" href={bucktooth} tabindex="-1" aria-hidden="true">
+            <img src="/bucktooth.webp" alt="" width="1200" height="675" />
+          </a>
+          <div class="project-words">
+            <h2>Bucktooth</h2>
+            <p>Clean up a vocal and tune every note, right in the browser. Take out hiss, clicks and sharp S, move the notes that slipped, shape formants and vibrato, save a WAV.</p>
+            <p>Free, no account, and the recording never leaves your device.</p>
+            <p class="project-links">
+              <a class="open" href={bucktooth}>Open Bucktooth</a>
+              <a href={`${bucktooth}how-to-use/`}>How to use it</a>
+            </p>
+            <ul class="project-languages" aria-label="Bucktooth in other languages">
+              {languages.map(([code, name]) => (
+                <li><a href={`${bucktooth}${code.toLowerCase()}/`} hreflang={code} lang={code}>{name}</a></li>
+              ))}
+            </ul>
+          </div>
+        </article>
+        <p class="next">This is the first one. More are on the way.</p>
+      </div>
     </main>
 
     <!-- Noise Overlay -->

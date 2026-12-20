@@ -9,7 +9,7 @@ interface TaglineProps {
 }
 
 export default function Tagline({
-  text = "AI & TECHNOLOGY SOLUTIONS",
+  text = "FREE TOOLS FOR MUSIC",
   className,
   delay = 1.5,
 }: TaglineProps) {
@@ -38,6 +38,7 @@ export default function Tagline({
         "text-muted-foreground text-[10px] md:text-xs tracking-[0.5em] font-mono uppercase",
         className
       )}
+      role="img"
       aria-label={text}
     >
       {text.split("").map((char, i) => (
